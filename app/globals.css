@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --terracotta: #7A4432;
+  --wood-brown: #3B2A24;
+  --beige: #E9D8C5;
+  --cream: #F4EBDD;
+  --gold: #B58B55;
+  --olive: #6F7A52;
+  --dark-brown: #1E1410;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #F4EBDD;
+  color: #3B2A24;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F4EBDD; }
+::-webkit-scrollbar-thumb { background: #7A4432; border-radius: 3px; }
+
+/* ===== NAVBAR ===== */
+.glass-nav {
+  background: rgba(30, 20, 16, 0.92) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(181, 139, 85, 0.2);
+}
+
+/* ===== TEXT GRADIENT ===== */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #B58B55, #d4a96a, #B58B55);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== HERO OVERLAY ===== */
+.warm-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 20, 16, 0.35) 0%,
+    rgba(58, 32, 20, 0.5) 50%,
+    rgba(30, 20, 16, 0.88) 100%
+  );
+}
+
+/* ===== MENU FLIP CARD ===== */
+.menu-card-container {
+  perspective: 1200px;
+}
+
+.menu-card-inner {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.menu-card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.menu-card-front,
+.menu-card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.menu-card-back {
+  transform: rotateY(180deg);
+}
+
+/* ===== GALLERY ===== */
+.gallery-item {
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  transition: transform 0.5s ease;
+  object-fit: cover;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.07);
+}
+
+/* ===== KAWUNG PATTERN ===== */
+.kawung-pattern {
+  background-image: radial-gradient(circle, rgba(181,139,85,0.12) 2px, transparent 2px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+/* ===== SECTION DIVIDER ===== */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(181,139,85,0.4), transparent);
+}
+
+/* ===== HERO IMAGE FIX ===== */
+.hero-img-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== FONT SERIF ===== */
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
